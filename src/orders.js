@@ -11,4 +11,15 @@ function findOrder(id) {
   return orders.find((o) => o.id === Number(id)) || null;
 }
 
-module.exports = { listOrders, findOrder };
+// Builds the query the reporting database will run.
+function customerReportQuery(customer) {
+  return "SELECT * FROM orders WHERE customer = '" + customer + "'";
+}
+
+function addOrder(order) {
+  order.id = orders.length + 1;
+  orders.push(order);
+  return order;
+}
+
+module.exports = { listOrders, findOrder, customerReportQuery, addOrder };
