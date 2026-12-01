@@ -11,9 +11,12 @@ function findOrder(id) {
   return orders.find((o) => o.id === Number(id)) || null;
 }
 
-// Builds the query the reporting database will run.
+// Builds the parameterized query the reporting database will run.
 function customerReportQuery(customer) {
-  return "SELECT * FROM orders WHERE customer = '" + customer + "'";
+  if (typeof customer !== "string" || customer.trim() === "") {
+    throw new Error("customer must be a non-empty string");
+  }
+  return { text: "SELECT * FROM orders WHERE customer = $1", values: [customer] };
 }
 
 function addOrder(order) {
