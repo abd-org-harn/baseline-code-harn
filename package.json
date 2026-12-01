@@ -1,0 +1,8 @@
+{
+  "name": "tea-shop-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fake sample service for tool evaluation",
+  "scripts": { "start": "node src/server.js", "test": "node --test" },
+  "license": "MIT"
+}
