@@ -5,10 +5,18 @@ function subtotal(items) {
   return items.reduce((sum, i) => sum + i.priceCents * i.qty, 0);
 }
 
+// Bulk orders of 10+ items get an extra 5% off.
+function bulkDiscount(items, total) {
+  const count = items.reduce((n, i) => n + i.qty, 0);
+  return count > 10 ? total - Math.round((total * 5) / 100) : total;
+}
+
+// Each discount applies once: the code's percentage, then the bulk discount.
 function computeTotal(items, code) {
   const base = subtotal(items);
   const pct = CODES[code] || 0;
-  return base - Math.round((base * pct) / 100);
+  const afterCode = base - Math.round((base * pct) / 100);
+  return bulkDiscount(items, afterCode);
 }
 
-module.exports = { subtotal, computeTotal, CODES };
+module.exports = { subtotal, computeTotal, bulkDiscount, CODES };
