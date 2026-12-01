@@ -4,13 +4,15 @@ manifest:
 
 automations:
   linearb_ai_codereview:
-    # Ai Code Review - Triggers only when PR is ready for review, see docs https://docs.gitstream.cm/execution-model/#action-level-execution-control
-    on: [pr_created, pr_ready_for_review, merge]
+    # Triggers when a PR is created or has new commits, as on
+    # https://docs.gitstream.cm/automations/integrations/LinearBAI/code-review/
     if:
+      - {{ not pr.draft }}
       - {{ not is.bot }}
     run:
       - action: code-review@v1
         args:
+          issues_limit: unlimited
           guidelines: |
             - Keep suggestions short and actionable.
             - Money is integer cents everywhere; never return a fractional amount.
