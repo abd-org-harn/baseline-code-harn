@@ -14,6 +14,7 @@ function bulkDiscount(items, total) {
   return count >= 10 ? total - Math.round((total * 5) / 100) : total;
 }
 
+// Each discount applies once: the code's percentage, then the bulk discount.
 function computeTotal(items, code) {
   const base = subtotal(items);
   const pct = CODES[code] || 0;
